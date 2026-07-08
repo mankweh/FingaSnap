@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#095a50" />
+    <meta name="description" content="Sign in or create your Fingasnap account — your entire world, in a snap." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='%230e9384'%3E%3Cpath d='M27.86 18.67c-3.27-3.28-8.59-3.28-11.87 0L5.98 28.73a3.06 3.06 0 0 0 4.32 4.32l5.08-5.09a5.9 5.9 0 0 1 8.24 0l5.01 5.03a3.06 3.06 0 0 0 4.33-4.32z'/%3E%3Cpath d='M42.53 17.19 27.86 2.47A8.32 8.32 0 0 0 16 2.47L1.33 17.19a4.57 4.57 0 0 0 6.42 6.44l9.66-9.69a6.42 6.42 0 0 1 9.04 0l9.66 9.69a4.57 4.57 0 0 0 6.42-6.44Z'/%3E%3Ccircle cx='22' cy='37.76' r='6.22'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Fingasnap — Log in or Sign up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --brand: #0e9384;
+        --brand-600: #0c8274;
+        --brand-700: #0a6b60;
+        --brand-800: #095a50;
+        --brand-900: #063f39;
+        --brand-accent: #15b79e;
+        --brand-light: #73e2a3;
+        --ink: #14231f;
+        --ink-2: #29403a;
+        --muted: #6a7b76;
+        --line: #e2e8e5;
+        --paper-2: #f5f8f6;
+        --font: "Plus Jakarta Sans", ui-sans-serif, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --shadow-lg: 0 30px 70px -30px rgba(11, 60, 48, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        color: var(--ink);
+        background: #fff;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .auth {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        min-height: 100vh;
+      }
+
+      /* ---- Banner (photo + gradient) ---- */
+      .banner {
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        padding: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: #063f39 url("public/hero-panel.png") center / cover no-repeat;
+      }
+      .banner__overlay {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(6, 63, 57, 0.15) 0%, rgba(9, 90, 80, 0.55) 55%, rgba(6, 63, 57, 0.9) 100%),
+          radial-gradient(90% 70% at 50% 60%, rgba(14, 147, 132, 0.35), transparent 70%);
+      }
+      .banner__content {
+        position: relative;
+        max-width: 30ch;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .banner__mark {
+        width: 62px;
+        height: 62px;
+        margin-bottom: 18px;
+      }
+      .banner__content h2 {
+        font-size: clamp(28px, 3.4vw, 40px);
+        font-weight: 800;
+        line-height: 1.05;
+      }
+      .banner__content p {
+        margin-top: 14px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+      }
+      .banner__badges {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 30px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: #0d1512;
+        color: #fff;
+      }
+      .badge svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+      }
+      .badge small {
+        display: block;
+        font-size: 10px;
+        opacity: 0.85;
+        line-height: 1.2;
+      }
+      .badge b {
+        display: block;
+        font-size: 15px;
+        line-height: 1.1;
+      }
+
+      /* ---- Form side ---- */
+      .panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 400px;
+      }
+      .card__logo {
+        display: none;
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 22px;
+      }
+      .mark {
+        display: block;
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 18px;
+      }
+      .ai-badge {
+        display: block;
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 18px;
+      }
+      .view {
+        display: none;
+        animation: fade 350ms ease both;
+      }
+      .view.active {
+        display: block;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      .title {
+        text-align: center;
+        font-size: 27px;
+        font-weight: 800;
+      }
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        margin: 8px 0 26px;
+        font-size: 15px;
+      }
+
+      .seg {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        margin-bottom: 26px;
+      }
+      .seg button {
+        flex: 1;
+        padding: 10px;
+        border: 0;
+        border-radius: 999px;
+        background: none;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--muted);
+        transition:
+          background 160ms ease,
+          color 160ms ease,
+          box-shadow 160ms ease;
+      }
+      .seg button.on {
+        background: #fff;
+        color: var(--brand);
+        box-shadow: 0 2px 6px -2px rgba(20, 35, 31, 0.25);
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+      .field > label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+        color: var(--ink-2);
+      }
+      .field .req {
+        color: #ef5b5b;
+      }
+      .input {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #fff;
+        transition:
+          border-color 150ms ease,
+          box-shadow 150ms ease;
+      }
+      .input:focus-within {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(14, 147, 132, 0.14);
+      }
+      .input.filled {
+        background: var(--paper-2);
+      }
+      .input svg {
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+        flex: none;
+      }
+      .input input,
+      .input select {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: none;
+        font-family: inherit;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .input select {
+        cursor: pointer;
+      }
+      .input .toggle-pw {
+        border: 0;
+        background: none;
+        color: var(--muted);
+        padding: 0;
+        display: grid;
+        place-items: center;
+      }
+      .input .prefix {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding-right: 10px;
+        border-right: 1px solid var(--line);
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease,
+          background 150ms ease;
+      }
+      .btn:hover {
+        background: var(--brand-600);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-lg);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+      .btn--ghost {
+        background: #fff;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      .btn--ghost:hover {
+        background: var(--paper-2);
+        color: var(--ink);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 22px 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .sso {
+        display: grid;
+        gap: 10px;
+      }
+      .sso button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+        transition:
+          border-color 150ms ease,
+          background 150ms ease,
+          transform 150ms ease;
+      }
+      .sso button:hover {
+        border-color: #cdd8d3;
+        background: var(--paper-2);
+        transform: translateY(-1px);
+      }
+      .sso svg {
+        width: 19px;
+        height: 19px;
+        flex: none;
+      }
+
+      .ai-fill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin: 18px auto 0;
+        width: 100%;
+        justify-content: center;
+        border: 0;
+        background: none;
+        color: var(--brand);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .ai-fill:hover {
+        text-decoration: underline;
+      }
+      .ai-fill svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .alt {
+        text-align: center;
+        margin-top: 22px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 18px auto 0;
+        width: 100%;
+        justify-content: center;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .back:hover {
+        color: var(--ink);
+      }
+      .back svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* checklist */
+      .checks {
+        margin: 4px 0 20px;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      .checks li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        list-style: none;
+        font-size: 13px;
+        color: var(--muted);
+        transition: color 150ms ease;
+      }
+      .checks li .tick {
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        color: transparent;
+      }
+      .checks li .tick svg {
+        width: 11px;
+        height: 11px;
+      }
+      .checks li.ok {
+        color: var(--ink-2);
+      }
+      .checks li.ok .tick {
+        border-color: var(--brand);
+        background: var(--brand);
+        color: #fff;
+      }
+
+      /* method tabs */
+      .method {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .method button {
+        flex: 1;
+        padding: 12px;
+        border: 0;
+        background: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .method button.on {
+        background: var(--paper-2);
+        color: var(--brand);
+      }
+
+      /* AI dropzone */
+      .dropzone {
+        display: grid;
+        place-items: center;
+        gap: 6px;
+        padding: 34px 20px;
+        border: 2px dashed var(--brand);
+        border-radius: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+      .dropzone:hover,
+      .dropzone.drag {
+        background: rgba(14, 147, 132, 0.05);
+      }
+      .dropzone svg {
+        width: 34px;
+        height: 34px;
+        color: var(--brand);
+      }
+      .dropzone b {
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .dropzone small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .dropzone .pill {
+        margin-top: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--paper-2);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-2);
+      }
+      .manual-link {
+        display: block;
+        text-align: center;
+        margin: 16px 0 20px;
+        font-size: 14px;
+      }
+
+      /* Attachment preview */
+      .filecard {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      .filecard__thumb {
+        position: relative;
+        width: 66px;
+        height: 46px;
+        border-radius: 8px;
+        flex: none;
+        overflow: hidden;
+        background: linear-gradient(135deg, #cdeee6, #a7ddd2);
+        display: grid;
+        place-items: center;
+        color: var(--brand-800);
+      }
+      .filecard__thumb svg {
+        width: 26px;
+        height: 26px;
+      }
+      .filecard__thumb .id-lines {
+        position: absolute;
+        right: 6px;
+        bottom: 7px;
+        display: grid;
+        gap: 3px;
+      }
+      .filecard__thumb .id-lines i {
+        display: block;
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(9, 90, 80, 0.5);
+      }
+      .filecard__info {
+        flex: 1;
+        min-width: 0;
+      }
+      .filecard__info b {
+        display: block;
+        font-size: 14px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .filecard__info small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .filecard__info .ok {
+        color: var(--brand);
+        font-weight: 700;
+      }
+      .filecard__remove {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 10px;
+        background: none;
+        color: #ef5b5b;
+        display: grid;
+        place-items: center;
+      }
+      .filecard__remove:hover {
+        background: #fdecec;
+      }
+      .filecard__remove svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      /* OTP */
+      .otp {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin: 6px 0 22px;
+      }
+      .otp input {
+        width: 60px;
+        height: 68px;
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--ink);
+        font-family: inherit;
+        outline: 0;
+        transition:
+          border-color 150ms ease,
+          box-shadow 150ms ease;
+      }
+      .otp input:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(14, 147, 132, 0.14);
+      }
+      .otp input.filled {
+        border-color: var(--brand);
+        background: rgba(14, 147, 132, 0.04);
+      }
+      .otp-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      .otp-meta button {
+        border: 0;
+        background: none;
+        color: var(--brand);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .otp-meta button:hover {
+        text-decoration: underline;
+      }
+      .otp-meta button:disabled {
+        color: var(--muted);
+        text-decoration: none;
+        cursor: default;
+      }
+
+      /* Terms */
+      .terms-box {
+        max-height: 240px;
+        overflow-y: auto;
+        padding: 18px;
+        border-radius: 14px;
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        margin-bottom: 18px;
+      }
+      .terms-box h3 {
+        margin: 14px 0 4px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .terms-box h3:first-child {
+        margin-top: 0;
+      }
+      .terms-box p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .agree {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 18px;
+        font-size: 14px;
+        color: var(--ink-2);
+        cursor: pointer;
+      }
+      .agree input {
+        margin-top: 2px;
+        width: 18px;
+        height: 18px;
+        accent-color: var(--brand);
+        flex: none;
+      }
+      .terms-foot {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 14px;
+      }
+
+      /* Loading */
+      .loading {
+        text-align: center;
+        padding: 40px 0;
+      }
+      .spinner {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 24px;
+        border-radius: 999px;
+        border: 4px solid var(--line);
+        border-top-color: var(--brand);
+        animation: spin 800ms linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading h1 {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .loading p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* success */
+      .success {
+        text-align: center;
+      }
+      .success .ok-circle {
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 22px;
+        border-radius: 999px;
+        background: rgba(14, 147, 132, 0.1);
+        color: var(--brand);
+        animation: pop 450ms cubic-bezier(0.2, 1.3, 0.5, 1) both;
+      }
+      .success .ok-circle svg {
+        width: 40px;
+        height: 40px;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+      }
+
+      .home-link {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        opacity: 0.95;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+      }
+      .home-link:hover {
+        text-decoration: none;
+        opacity: 1;
+      }
+      .home-link svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* ---- Google full-screen sign-in ---- */
+      .gfull {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: #fff;
+        display: none;
+        overflow-y: auto;
+      }
+      .gfull.open {
+        display: block;
+        animation: fade 300ms ease both;
+      }
+      .gfull__bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 22px;
+        border-bottom: 1px solid #ebebeb;
+      }
+      .gfull__bar svg {
+        width: 74px;
+        height: auto;
+      }
+      .gfull__inner {
+        max-width: 450px;
+        margin: 0 auto;
+        padding: 46px 24px 60px;
+        font-family: Roboto, var(--font);
+      }
+      .gfull__g {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 16px;
+      }
+      .gfull__inner h1 {
+        font-size: 26px;
+        font-weight: 400;
+        color: #202124;
+      }
+      .gfull__inner p {
+        margin: 6px 0 26px;
+        font-size: 16px;
+        color: #202124;
+      }
+      .gfull__accounts {
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .gacct {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        padding: 14px 16px;
+        border: 0;
+        border-bottom: 1px solid #ebebeb;
+        background: #fff;
+        text-align: left;
+        font-family: inherit;
+        transition: background 140ms ease;
+      }
+      .gacct:last-child {
+        border-bottom: 0;
+      }
+      .gacct:hover {
+        background: #f7f8f8;
+      }
+      .gacct__av {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background: #7b3fe4;
+        color: #fff;
+        font-weight: 500;
+        font-size: 16px;
+        flex: none;
+      }
+      .gacct b {
+        display: block;
+        font-size: 14px;
+        color: #3c4043;
+        font-weight: 500;
+      }
+      .gacct span {
+        font-size: 13px;
+        color: #5f6368;
+      }
+      .gacct--alt .gacct__av {
+        background: #f1f3f4;
+        color: #5f6368;
+      }
+      .gfull__note {
+        margin-top: 26px;
+        font-size: 13px;
+        color: #5f6368;
+        line-height: 1.6;
+      }
+      .gfull__cancel {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        border: 0;
+        background: none;
+        color: #5f6368;
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+      }
+      .gfull__cancel:hover {
+        background: #f1f3f4;
+      }
+
+      /* ---- AI feature modal ---- */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal__scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(9, 40, 35, 0.55);
+        backdrop-filter: blur(3px);
+      }
+      .modal__card {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+        animation: pop 300ms ease both;
+        padding: 30px 28px 28px;
+        text-align: center;
+      }
+      .modal__close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.05);
+        color: var(--ink-2);
+      }
+      .modal__close:hover {
+        background: rgba(0, 0, 0, 0.1);
+      }
+      .aimodal__visual {
+        position: relative;
+        width: 116px;
+        height: 150px;
+        margin: 6px auto 0;
+        border-radius: 20px;
+        border: 5px solid #0d1512;
+        background: linear-gradient(160deg, #eafaf5, #d3f1ea);
+        display: grid;
+        place-items: center;
+        color: var(--brand);
+        box-shadow: var(--shadow-lg);
+      }
+      .aimodal__visual > svg {
+        width: 46px;
+        height: 46px;
+      }
+      .aimodal__chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin: 18px auto 0;
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1.5px solid var(--brand);
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--ink);
+        box-shadow: 0 8px 20px -12px rgba(14, 147, 132, 0.6);
+      }
+      .aimodal__chip svg {
+        width: 16px;
+        height: 16px;
+        color: var(--brand);
+      }
+      .aimodal__new {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 22px 0 8px;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--brand);
+      }
+      .aimodal__new svg {
+        width: 15px;
+        height: 15px;
+      }
+      .modal__card h3 {
+        margin: 0 0 8px;
+        font-size: 23px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .modal__card > p {
+        margin: 0 auto 22px;
+        max-width: 32ch;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      /* toast */
+      .toast-wrap {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        pointer-events: none;
+      }
+      .toast {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 18px;
+        border-radius: 14px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: var(--shadow-lg);
+        animation: tIn 300ms ease both;
+      }
+      .toast svg {
+        width: 18px;
+        height: 18px;
+        color: var(--brand-light);
+        flex: none;
+      }
+      .toast.out {
+        animation: tOut 300ms ease both;
+      }
+      @keyframes tIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+      @keyframes tOut {
+        to {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .auth {
+          grid-template-columns: 1fr;
+        }
+        .banner {
+          display: none;
+        }
+        .card__logo {
+          display: block;
+        }
+        .home-link {
+          color: var(--brand);
+          text-shadow: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="fs-mark" viewBox="0 0 44 44">
+        <path d="M27.8644 18.6713C24.5931 15.3882 19.2708 15.3882 15.997 18.6713L5.97613 28.7285C4.18455 30.5265 4.14462 33.434 5.88381 35.212C6.74467 36.091 7.89498 36.5743 9.12264 36.5743C10.3503 36.5743 11.4757 36.101 12.334 35.2396L17.4093 30.1459C18.617 28.9338 20.2215 28.2677 21.9282 28.2677C23.635 28.2677 25.2394 28.9338 26.4471 30.1459L31.4576 35.1745C32.3359 36.056 33.5586 36.5543 34.8087 36.5443C36.0363 36.5318 37.1717 36.0484 38.0051 35.1795C39.7093 33.4039 39.6819 30.5391 37.9452 28.7936L27.8619 18.6738L27.8644 18.6713Z"/>
+        <path d="M42.5289 17.1868L27.8644 2.46671C26.2799 0.876495 24.1714 0 21.9307 0C19.69 0 17.5815 0.876495 15.997 2.46671L1.32997 17.1868C0.471601 18.0483 0 19.1927 0 20.4098C0 21.6269 0.471601 22.7713 1.32997 23.6328C2.18833 24.4943 3.32866 24.9676 4.54134 24.9676C5.75403 24.9676 6.89436 24.4943 7.75272 23.6328L17.4093 13.9413C19.9021 11.442 23.9543 11.442 26.4471 13.9413L36.1037 23.6328C37.8753 25.4108 40.7573 25.4108 42.5264 23.6328C44.2981 21.8548 44.2981 18.9623 42.5264 17.1868H42.5289Z"/>
+        <path d="M22.0078 31.5156C18.5768 31.5156 15.7871 34.3154 15.7871 37.7588C15.7871 41.2021 18.5768 44.0019 22.0078 44.0019C25.4387 44.0019 28.2284 41.2021 28.2284 37.7588C28.2284 34.3154 25.4387 31.5156 22.0078 31.5156Z"/>
+      </symbol>
+    </svg>
+
+    <a class="home-link" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      Back to site
+    </a>
+
+    <div class="auth">
+      <!-- Banner -->
+      <aside class="banner">
+        <div class="banner__overlay"></div>
+        <div class="banner__content">
+          <svg class="banner__mark" viewBox="0 0 44 44" fill="#ffffff"><use href="#fs-mark"/></svg>
+          <h2>Your entire world, in a snap.</h2>
+          <p>Welcome to fingasnap, everything at the snap of your fingas</p>
+          <div class="banner__badges">
+            <span class="badge"><svg viewBox="0 0 24 24"><path fill="#00d2ff" d="M4 3.2v17.6l9.3-8.8L4 3.2Z"/><path fill="#00f076" d="m4 3.2 11.6 5.5-2.3 2.2L4 3.2Z"/><path fill="#ffce00" d="m18.6 10.4-3-1.4-2.6 2.5 2.6 2.5 3-1.4c1-.6 1-1.6 0-2.2Z"/><path fill="#ff3a44" d="m4 20.8 9.3-8.8 2.3 2.2L4 20.8Z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></span>
+            <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.5 2 1 0 1.3-.6 2.5-.6s1.5.6 2.5.6c1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.2s-2.2-.8-2.4-3.2ZM14.7 6.3c.6-.7.9-1.6.8-2.6-.8 0-1.8.6-2.4 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.4-1Z"/></svg><span><small>Download on the</small><b>App Store</b></span></span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Form -->
+      <main class="panel">
+        <div class="card">
+          <svg class="card__logo" viewBox="0 0 44 44" fill="#0e9384"><use href="#fs-mark"/></svg>
+
+          <!-- ===== LOGIN ===== -->
+          <section class="view" id="v-login">
+            <h1 class="title">Welcome back</h1>
+            <p class="subtitle">Log in to pick up where you left off.</p>
+            <div class="seg">
+              <button class="on" data-seg="login">Log in</button>
+              <button data-seg="signup">Sign up</button>
+            </div>
+            <form id="loginForm" autocomplete="off">
+              <div class="field">
+                <label>Email or mobile number</label>
+                <div class="input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <input type="text" placeholder="olivia@fingasnap.com" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>Password</label>
+                <div class="input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input type="password" placeholder="Enter your password" required />
+                  <button type="button" class="toggle-pw" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+                <div style="text-align: right; margin-top: 8px">
+                  <a href="#" data-toast="Password reset link sent 📧">Forgot password?</a>
+                </div>
+              </div>
+              <button class="btn" type="submit">Log in</button>
+            </form>
+            <div class="divider">or continue with</div>
+            <div class="sso" data-context="login"></div>
+            <p class="alt">New to Fingasnap? <a href="#" data-seg="signup">Create an account</a></p>
+          </section>
+
+          <!-- ===== SIGNUP (main "Create an account") ===== -->
+          <section class="view" id="v-signup">
+            <h1 class="title">Create an account</h1>
+            <p class="subtitle" id="signupSub">Join Fingasnap — it takes less than a minute.</p>
+            <div class="seg">
+              <button data-seg="login">Log in</button>
+              <button class="on" data-seg="signup">Sign up</button>
+            </div>
+            <form id="emailForm" autocomplete="off">
+              <div class="field">
+                <label>Enter your email</label>
+                <div class="input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <input id="signupEmail" type="email" placeholder="olivia@fingasnap.com" required />
+                </div>
+              </div>
+              <button class="btn" type="submit">Get started</button>
+            </form>
+            <div class="divider">or</div>
+            <div class="sso" data-context="signup"></div>
+            <button class="ai-fill" id="aiFill" type="button">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="9" y="14" width="24" height="24" rx="7" stroke="currentColor" stroke-width="3"/><text x="21" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif">AI</text><path d="M39 9l1.4 3 3 1.4-3 1.4L39 19l-1.4-3-3-1.4 3-1.4z" fill="currentColor"/></svg>
+              Auto-fill with AI
+            </button>
+            <p class="alt">Already have an account? <a href="#" data-seg="login">Log in</a></p>
+          </section>
+
+          <!-- ===== MANUAL · Password setup ===== -->
+          <section class="view" id="v-password">
+            <svg class="mark" viewBox="0 0 44 44" fill="#0e9384"><use href="#fs-mark"/></svg>
+            <h1 class="title">Your entire world, in a snap.</h1>
+            <p class="subtitle">Welcome to Fingasnap, everything at the snap of your fingas.</p>
+            <form id="passwordForm" autocomplete="off">
+              <div class="field">
+                <label>Mobile Number <span class="req">*</span></label>
+                <div class="input">
+                  <span class="prefix">🇿🇦 +27</span>
+                  <input id="pwMobile" type="tel" placeholder="84 000 0000" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>Email <span class="req">*</span></label>
+                <div class="input filled">
+                  <input id="pwEmail" type="email" placeholder="olivia@fingasnap.com" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>Password <span class="req">*</span></label>
+                <div class="input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input id="pw" type="password" placeholder="Enter your password" required />
+                  <button type="button" class="toggle-pw" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Confirm Password <span class="req">*</span></label>
+                <div class="input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input id="pw2" type="password" placeholder="Confirm password" required />
+                </div>
+              </div>
+              <ul class="checks">
+                <li id="chk-len"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>Must be at least 8 characters</li>
+                <li id="chk-spec"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>Must contain one special character</li>
+                <li id="chk-match"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>Passwords match</li>
+              </ul>
+              <button class="btn" type="submit">Continue</button>
+              <button class="back" type="button" data-goto="v-signup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back</button>
+            </form>
+          </section>
+
+          <!-- ===== MANUAL · Name & Surname ===== -->
+          <section class="view" id="v-name">
+            <svg class="mark" viewBox="0 0 44 44" fill="#0e9384"><use href="#fs-mark"/></svg>
+            <h1 class="title">What's your name?</h1>
+            <p class="subtitle">Tell us who you are so we can personalise your Fingasnap.</p>
+            <form id="nameForm" autocomplete="off">
+              <div class="field">
+                <label>Name <span class="req">*</span></label>
+                <div class="input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>
+                  <input id="firstName" type="text" placeholder="Olivia" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>Surname <span class="req">*</span></label>
+                <div class="input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>
+                  <input id="lastName" type="text" placeholder="Cole" required />
+                </div>
+              </div>
+              <button class="btn" type="submit">Continue</button>
+              <button class="back" type="button" data-goto="v-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back</button>
+            </form>
+          </section>
+
+          <!-- ===== AI · Upload ID ===== -->
+          <section class="view" id="v-ai-upload">
+            <svg class="ai-badge" viewBox="0 0 48 48" fill="none"><rect x="9" y="14" width="24" height="24" rx="7" stroke="#0e9384" stroke-width="3"/><text x="21" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0e9384" font-family="Plus Jakarta Sans, sans-serif">AI</text><path d="M39 9l1.4 3 3 1.4-3 1.4L39 19l-1.4-3-3-1.4 3-1.4z" fill="#0e9384"/></svg>
+            <h1 class="title">Upload Your ID</h1>
+            <p class="subtitle">Use your ID or driver's licence to quickly fill in your details.</p>
+            <div class="dropzone" id="dropzone" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17a4 4 0 0 0-1-7.9A6 6 0 0 0 4.5 11 3.5 3.5 0 0 0 6 17"/><path d="M12 13v7M9 16l3-3 3 3"/></svg>
+              <b>Drag &amp; drop your document here</b>
+              <small>or click to browse</small>
+              <span class="pill">Driver's licence or Passport</span>
+            </div>
+            <a href="#" class="manual-link" data-goto="v-password">✎ Enter manually instead</a>
+            <button class="back" type="button" data-goto="v-signup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back</button>
+          </section>
+
+          <!-- ===== AI · Attachment preview ===== -->
+          <section class="view" id="v-ai-file">
+            <svg class="ai-badge" viewBox="0 0 48 48" fill="none"><rect x="9" y="14" width="24" height="24" rx="7" stroke="#0e9384" stroke-width="3"/><text x="21" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0e9384" font-family="Plus Jakarta Sans, sans-serif">AI</text><path d="M39 9l1.4 3 3 1.4-3 1.4L39 19l-1.4-3-3-1.4 3-1.4z" fill="#0e9384"/></svg>
+            <h1 class="title">Document uploaded</h1>
+            <p class="subtitle">Check it's the right file, then let our AI read it.</p>
+            <div class="filecard">
+              <span class="filecard__thumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 9h5M13 13h5M5 16h9"/></svg>
+                <span class="id-lines"><i style="width: 16px"></i><i style="width: 12px"></i></span>
+              </span>
+              <span class="filecard__info">
+                <b>SA-ID-document.jpg</b>
+                <small class="ok">✓ Uploaded · 1.2 MB</small>
+              </span>
+              <button class="filecard__remove" id="removeFile" type="button" aria-label="Remove file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg>
+              </button>
+            </div>
+            <button class="btn" id="aiExtract" type="button">Extract my details</button>
+            <button class="back" type="button" data-goto="v-ai-upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back</button>
+          </section>
+
+          <!-- ===== AI · Review details ===== -->
+          <section class="view" id="v-ai-review">
+            <svg class="ai-badge" viewBox="0 0 48 48" fill="none"><rect x="9" y="14" width="24" height="24" rx="7" stroke="#0e9384" stroke-width="3"/><text x="21" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0e9384" font-family="Plus Jakarta Sans, sans-serif">AI</text><path d="M39 9l1.4 3 3 1.4-3 1.4L39 19l-1.4-3-3-1.4 3-1.4z" fill="#0e9384"/></svg>
+            <h1 class="title">Review Your Details</h1>
+            <p class="subtitle">Check your information and make any changes before continuing.</p>
+            <form id="reviewForm" autocomplete="off">
+              <div class="field">
+                <label>Name <span class="req">*</span></label>
+                <div class="input"><input id="aiName" type="text" value="Lucas" required /></div>
+              </div>
+              <div class="field">
+                <label>Surname <span class="req">*</span></label>
+                <div class="input"><input id="aiSurname" type="text" value="Dee" required /></div>
+              </div>
+              <div class="field">
+                <label>ID Number <span class="req">*</span></label>
+                <div class="input"><input type="text" value="9106170923089" required /></div>
+              </div>
+              <div class="field">
+                <label>Gender</label>
+                <div class="input">
+                  <select><option>Male</option><option>Female</option><option>Other</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <div class="field">
+                <label>Document Type</label>
+                <div class="input">
+                  <select><option>Identity document</option><option>Driver's licence</option><option>Passport</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <button class="btn" type="submit">Continue</button>
+              <button class="back" type="button" data-goto="v-ai-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back</button>
+            </form>
+          </section>
+
+          <!-- ===== Verification method ===== -->
+          <section class="view" id="v-verify">
+            <svg class="mark" viewBox="0 0 44 44" fill="#0e9384"><use href="#fs-mark"/></svg>
+            <h1 class="title">Get your verification code</h1>
+            <p class="subtitle">Choose how you'd like to receive your verification code.</p>
+            <div class="method">
+              <button class="on" data-method="mobile">Mobile Number</button>
+              <button data-method="email">Email</button>
+            </div>
+            <div class="field" id="methodMobile">
+              <label>Mobile Number</label>
+              <div class="input">
+                <span class="prefix">🇿🇦 +27</span>
+                <input type="tel" placeholder="84 000 0000" />
+              </div>
+            </div>
+            <div class="field" id="methodEmail" style="display: none">
+              <label>Email</label>
+              <div class="input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input type="email" placeholder="olivia@fingasnap.com" />
+              </div>
+            </div>
+            <button class="btn" id="sendCode" type="button">Send Verification Code</button>
+          </section>
+
+          <!-- ===== OTP ===== -->
+          <section class="view" id="v-otp">
+            <svg class="mark" viewBox="0 0 44 44" fill="#0e9384"><use href="#fs-mark"/></svg>
+            <h1 class="title">Verify your number</h1>
+            <p class="subtitle">Enter the code we sent to <span id="otpDest">+27 84 000 0000</span></p>
+            <div class="otp" id="otp">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+            </div>
+            <button class="btn" id="verifyOtp" type="button">Verify OTP</button>
+            <button class="btn btn--ghost" id="skipOtp" type="button" style="margin-top: 12px">Skip for now</button>
+            <div class="otp-meta">
+              <button type="button" data-goto="v-verify">Change number</button>
+              <button type="button" id="resendOtp" disabled>Resend OTP <span id="resendTimer">(30s)</span></button>
+            </div>
+          </section>
+
+          <!-- ===== Terms & Conditions ===== -->
+          <section class="view" id="v-terms">
+            <h1 class="title" style="text-align: left">Terms and Conditions</h1>
+            <p class="subtitle" style="text-align: left; margin-bottom: 16px">Last updated: 1 January 2025</p>
+            <div class="terms-box">
+              <h3>1. Acceptance of Terms</h3>
+              <p>By accessing and using fingasnap, you agree to be bound by these terms. If you do not agree to all terms, please do not use the service.</p>
+              <h3>2. Use of Service</h3>
+              <p>Our platform connects you with vetted service providers and merchants. You are responsible for maintaining the confidentiality of your account credentials.</p>
+              <h3>3. Privacy Policy</h3>
+              <p>Your data is handled according to our Privacy Policy and is POPIA-compliant. We use bank-level encryption to secure your bookings and personal details.</p>
+              <h3>4. User Obligations</h3>
+              <p>Users must not engage in fraudulent activities. All information provided must be accurate, current and complete.</p>
+              <h3>5. Payments</h3>
+              <p>Payments for services are processed securely through our verified payment partners. Refunds are handled per our refund policy.</p>
+            </div>
+            <label class="agree">
+              <input type="checkbox" id="agreeChk" />
+              <span>I have read and agree to the <a href="#" data-toast="Opening Terms and Conditions…">Terms and Conditions</a> and <a href="#" data-toast="Opening Privacy Policy…">Privacy Policy</a></span>
+            </label>
+            <button class="btn" id="acceptTerms" type="button" disabled>Accept &amp; Continue</button>
+            <p class="terms-foot">By continuing you agree to fingasnap's policies</p>
+          </section>
+
+          <!-- ===== LOADING ===== -->
+          <section class="view loading" id="v-loading">
+            <div class="spinner"></div>
+            <h1 id="loadingText">Just a moment…</h1>
+            <p id="loadingSub">Setting things up for you.</p>
+          </section>
+
+          <!-- ===== SUCCESS ===== -->
+          <section class="view success" id="v-success">
+            <div class="ok-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+            <h1 class="title">You're all set!</h1>
+            <p class="subtitle">Welcome to Fingasnap, <span id="successName">Olivia</span>. Your world is now a snap away.</p>
+            <button class="btn" id="enterApp" type="button" style="display: flex">Enter Fingasnap</button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Google full-screen sign-in -->
+    <div class="gfull" id="googleScreen">
+      <button class="gfull__cancel" data-close-google aria-label="Cancel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="gfull__bar">
+        <svg viewBox="0 0 74 24" aria-label="Google"><text x="0" y="19" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="500"><tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC05">o</tspan><tspan fill="#4285F4">g</tspan><tspan fill="#34A853">l</tspan><tspan fill="#EA4335">e</tspan></text></svg>
+      </div>
+      <div class="gfull__inner">
+        <svg class="gfull__g" viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7C21.7 18.9 23 15.9 23 12.3Z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.4 7.6 24 12 24Z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3Z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.6 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8Z"/></svg>
+        <h1>Choose an account</h1>
+        <p>to continue to <b>fingasnap</b></p>
+        <div class="gfull__accounts">
+          <button class="gacct" id="gAccount">
+            <span class="gacct__av">O</span>
+            <span><b>Olivia Cole</b><span>olivia@fingasnap.com</span></span>
+          </button>
+          <button class="gacct gacct--alt" data-toast="Add another Google account…">
+            <span class="gacct__av"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span><b>Use another account</b></span>
+          </button>
+        </div>
+        <p class="gfull__note">To continue, Google will share your name, email address and profile picture with fingasnap. Before using this app, review its <a href="#" data-toast="Opening privacy policy…">privacy policy</a> and <a href="#" data-toast="Opening terms…">terms of service</a>.</p>
+      </div>
+    </div>
+
+    <!-- AI feature modal -->
+    <div class="modal" id="aiModal">
+      <div class="modal__scrim" data-close-modal></div>
+      <div class="modal__card">
+        <button class="modal__close" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="aimodal__visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M13 9h5M13 13h5M5 16h8"/></svg>
+        </div>
+        <div class="aimodal__chip">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="9" y="14" width="24" height="24" rx="7" stroke="currentColor" stroke-width="3"/><path d="M39 9l1.4 3 3 1.4-3 1.4L39 19l-1.4-3-3-1.4 3-1.4z" fill="currentColor"/></svg>
+          Auto-fill with AI
+        </div>
+        <div class="aimodal__new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>New Feature</div>
+        <h3>Snap, Don't Type</h3>
+        <p>Skip the paperwork. Our AI reads your ID so you don't have to type a single word.</p>
+        <button class="btn" id="aiSnap" type="button">Snap &amp; Auto-fill</button>
+      </div>
+    </div>
+
+    <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+      const params = new URLSearchParams(location.search);
+
+      /* ---- Toast ---- */
+      const toastWrap = document.getElementById("toasts");
+      function toast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span></span>';
+        el.querySelector("span").textContent = msg;
+        toastWrap.appendChild(el);
+        setTimeout(() => {
+          el.classList.add("out");
+          el.addEventListener("animationend", () => el.remove(), { once: true });
+        }, 2600);
+      }
+
+      /* ---- Auth state ---- */
+      function initials(name) {
+        return (
+          (name || "")
+            .trim()
+            .split(/\s+/)
+            .map((w) => w[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase() || "OC"
+        );
+      }
+      let pendingName = "Olivia Cole";
+      function setPending(name) {
+        if (name && name.trim()) pendingName = name.trim();
+      }
+      function login() {
+        localStorage.setItem("fs_auth", "1");
+        localStorage.setItem("fs_name", pendingName);
+        localStorage.setItem("fs_initials", initials(pendingName));
+        location.href = "index.html";
+      }
+
+      /* ---- View switching ---- */
+      const views = document.querySelectorAll(".view");
+      function show(id) {
+        views.forEach((v) => v.classList.toggle("active", v.id === id));
+        window.scrollTo({ top: 0 });
+        if (id === "v-success") document.getElementById("successName").textContent = pendingName.split(" ")[0];
+      }
+      /* Loading bridge: show spinner, then advance */
+      function loadThen(text, sub, next, delay) {
+        document.getElementById("loadingText").textContent = text;
+        document.getElementById("loadingSub").textContent = sub;
+        show("v-loading");
+        setTimeout(() => show(next), delay || 1400);
+      }
+
+      /* ---- Segment + goto + toast + modal routing ---- */
+      document.addEventListener("click", (e) => {
+        const seg = e.target.closest("[data-seg]");
+        if (seg) {
+          e.preventDefault();
+          show(seg.dataset.seg === "signup" ? "v-signup" : "v-login");
+        }
+        const goto = e.target.closest("[data-goto]");
+        if (goto) {
+          e.preventDefault();
+          show(goto.dataset.goto);
+        }
+        const t = e.target.closest("[data-toast]");
+        if (t) {
+          e.preventDefault();
+          toast(t.dataset.toast);
+        }
+        if (e.target.closest("[data-close-modal]")) closeAiModal();
+        if (e.target.closest("[data-close-google]")) closeGoogle();
+      });
+
+      /* ---- SSO buttons ---- */
+      const ssoMarkup = `
+        <button data-sso="google"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7C21.7 18.9 23 15.9 23 12.3Z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.4 7.6 24 12 24Z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3Z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.6 0 3.7 2.6 1.8 6.4l3.8 3C6.5 6.7 9 4.8 12 4.8Z"/></svg>Sign in with Google</button>
+        <button data-sso="facebook"><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7v-3.5h3.1V9.4c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.2h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>Sign in with Facebook</button>
+        <button data-sso="apple"><svg viewBox="0 0 24 24" fill="#000"><path d="M16.5 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.5 2 1 0 1.3-.6 2.5-.6s1.5.6 2.5.6c1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.2s-2.2-.8-2.4-3.2ZM14.7 6.3c.6-.7.9-1.6.8-2.6-.8 0-1.8.6-2.4 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.4-1Z"/></svg>Sign in with Apple</button>`;
+      document.querySelectorAll("[data-context]").forEach((el) => (el.innerHTML = ssoMarkup));
+      document.addEventListener("click", (e) => {
+        const s = e.target.closest("[data-sso]");
+        if (!s) return;
+        if (s.dataset.sso === "google") {
+          openGoogle();
+        } else {
+          const name = s.dataset.sso[0].toUpperCase() + s.dataset.sso.slice(1);
+          setPending("Olivia Cole");
+          loadThen("Connecting to " + name + "…", "Securely signing you in.", "v-verify", 1500);
+        }
+      });
+
+      /* ---- Google full-screen ---- */
+      const googleScreen = document.getElementById("googleScreen");
+      function openGoogle() {
+        googleScreen.classList.add("open");
+      }
+      function closeGoogle() {
+        googleScreen.classList.remove("open");
+      }
+      document.getElementById("gAccount").addEventListener("click", () => {
+        setPending("Olivia Cole");
+        closeGoogle();
+        loadThen("Signing in with Google…", "olivia@fingasnap.com", "v-verify", 1600);
+      });
+
+      /* ---- Show/hide password ---- */
+      document.querySelectorAll(".toggle-pw").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = btn.parentElement.querySelector("input");
+          input.type = input.type === "password" ? "text" : "password";
+        });
+      });
+
+      /* ---- Login → home ---- */
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        setPending("Olivia Cole");
+        document.getElementById("loadingText").textContent = "Logging you in…";
+        document.getElementById("loadingSub").textContent = "Welcome back to Fingasnap.";
+        show("v-loading");
+        setTimeout(login, 1400);
+      });
+
+      /* ---- Signup email → password setup (manual) ---- */
+      const signupEmail = document.getElementById("signupEmail");
+      document.getElementById("emailForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("pwEmail").value = signupEmail.value;
+        show("v-password");
+      });
+
+      /* ---- Password setup → name ---- */
+      const pw = document.getElementById("pw");
+      const pw2 = document.getElementById("pw2");
+      function validatePw() {
+        const v = pw.value,
+          v2 = pw2.value;
+        const len = v.length >= 8;
+        const spec = /[^A-Za-z0-9]/.test(v);
+        const match = v.length > 0 && v === v2;
+        document.getElementById("chk-len").classList.toggle("ok", len);
+        document.getElementById("chk-spec").classList.toggle("ok", spec);
+        document.getElementById("chk-match").classList.toggle("ok", match);
+        return len && spec && match;
+      }
+      pw.addEventListener("input", validatePw);
+      pw2.addEventListener("input", validatePw);
+      document.getElementById("passwordForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!validatePw()) {
+          toast("Please meet all password requirements");
+          return;
+        }
+        show("v-name");
+      });
+
+      /* ---- Name → verify ---- */
+      document.getElementById("nameForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        setPending(
+          document.getElementById("firstName").value + " " + document.getElementById("lastName").value
+        );
+        show("v-verify");
+      });
+
+      /* ---- Auto-fill with AI ---- */
+      const aiModal = document.getElementById("aiModal");
+      function closeAiModal() {
+        aiModal.classList.remove("open");
+      }
+      document.getElementById("aiFill").addEventListener("click", () => aiModal.classList.add("open"));
+      document.getElementById("aiSnap").addEventListener("click", () => {
+        closeAiModal();
+        show("v-ai-upload");
+      });
+
+      /* dropzone → loading → attachment preview */
+      const dropzone = document.getElementById("dropzone");
+      function uploadDoc() {
+        loadThen("Uploading document…", "Securely sending your ID.", "v-ai-file", 1500);
+      }
+      dropzone.addEventListener("click", uploadDoc);
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          uploadDoc();
+        }
+      });
+      ["dragover", "dragenter"].forEach((ev) =>
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.add("drag");
+        })
+      );
+      ["dragleave", "drop"].forEach((ev) =>
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("drag");
+          if (ev === "drop") uploadDoc();
+        })
+      );
+      /* remove attachment → back to upload */
+      document.getElementById("removeFile").addEventListener("click", () => {
+        toast("Attachment removed");
+        show("v-ai-upload");
+      });
+      /* extract → loading → review */
+      document.getElementById("aiExtract").addEventListener("click", () => {
+        loadThen("Reading your ID with AI…", "Extracting your details automatically.", "v-ai-review", 1800);
+      });
+      /* review → verify */
+      document.getElementById("reviewForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        setPending(
+          document.getElementById("aiName").value + " " + document.getElementById("aiSurname").value
+        );
+        show("v-verify");
+      });
+
+      /* ---- Verification method toggle ---- */
+      let method = "mobile";
+      document.querySelectorAll(".method button").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".method button").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          method = b.dataset.method;
+          document.getElementById("methodMobile").style.display = method === "mobile" ? "" : "none";
+          document.getElementById("methodEmail").style.display = method === "email" ? "" : "none";
+        });
+      });
+
+      /* ---- Send code → loading → OTP ---- */
+      const otpInputs = [...document.querySelectorAll("#otp input")];
+      let resendInterval;
+      function startResendTimer() {
+        let s = 30;
+        const btn = document.getElementById("resendOtp");
+        const timer = document.getElementById("resendTimer");
+        btn.disabled = true;
+        timer.textContent = "(" + s + "s)";
+        clearInterval(resendInterval);
+        resendInterval = setInterval(() => {
+          s -= 1;
+          timer.textContent = "(" + s + "s)";
+          if (s <= 0) {
+            clearInterval(resendInterval);
+            btn.disabled = false;
+            timer.textContent = "";
+          }
+        }, 1000);
+      }
+      document.getElementById("sendCode").addEventListener("click", () => {
+        const dest =
+          method === "mobile"
+            ? "+27 " + (document.querySelector("#methodMobile input").value || "84 000 0000")
+            : document.querySelector("#methodEmail input").value || "olivia@fingasnap.com";
+        document.getElementById("otpDest").textContent = dest;
+        otpInputs.forEach((i) => ((i.value = ""), i.classList.remove("filled")));
+        loadThen("Sending your code…", "This will only take a second.", "v-otp", 1300);
+        setTimeout(() => {
+          otpInputs[0].focus();
+          startResendTimer();
+        }, 1350);
+      });
+      document.getElementById("resendOtp").addEventListener("click", () => {
+        toast("📲 New code sent");
+        startResendTimer();
+      });
+
+      /* ---- OTP inputs ---- */
+      otpInputs.forEach((input, i) => {
+        input.addEventListener("input", () => {
+          input.value = input.value.replace(/\D/g, "");
+          input.classList.toggle("filled", !!input.value);
+          if (input.value && i < otpInputs.length - 1) otpInputs[i + 1].focus();
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !input.value && i > 0) otpInputs[i - 1].focus();
+        });
+        input.addEventListener("paste", (e) => {
+          e.preventDefault();
+          const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 4);
+          digits.split("").forEach((d, k) => {
+            if (otpInputs[k]) {
+              otpInputs[k].value = d;
+              otpInputs[k].classList.add("filled");
+            }
+          });
+          const next = Math.min(digits.length, 3);
+          if (otpInputs[next]) otpInputs[next].focus();
+        });
+      });
+      function toTerms() {
+        clearInterval(resendInterval);
+        loadThen("Verifying your code…", "Almost there.", "v-terms", 1300);
+      }
+      document.getElementById("verifyOtp").addEventListener("click", () => {
+        const code = otpInputs.map((i) => i.value).join("");
+        if (code.length < 4) {
+          toast("Enter the 4-digit code (any digits work in this demo)");
+          otpInputs.find((i) => !i.value)?.focus();
+          return;
+        }
+        toTerms();
+      });
+      document.getElementById("skipOtp").addEventListener("click", () => {
+        clearInterval(resendInterval);
+        show("v-terms");
+      });
+
+      /* ---- Terms → loading → success ---- */
+      const agreeChk = document.getElementById("agreeChk");
+      const acceptBtn = document.getElementById("acceptTerms");
+      agreeChk.addEventListener("change", () => (acceptBtn.disabled = !agreeChk.checked));
+      acceptBtn.addEventListener("click", () => {
+        if (!agreeChk.checked) return;
+        loadThen("Setting up your account…", "Getting your world ready.", "v-success", 1700);
+      });
+
+      /* ---- Enter app ---- */
+      document.getElementById("enterApp").addEventListener("click", login);
+
+      /* ---- Initial mode ---- */
+      const mode = params.get("mode") || (location.hash === "#signup" ? "signup" : "");
+      if (mode === "signup") {
+        show("v-signup");
+        if (params.get("role") === "merchant") {
+          document.getElementById("signupSub").textContent =
+            "Create your merchant account and start selling on Fingasnap.";
+        }
+      } else {
+        show("v-login");
+      }
+    </script>
+  </body>
+</html>
